@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Builds — Bloxburg</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky-top: #bfe6ff;
+    --sky-bottom: #eaf7e6;
+    --green-deep: #2e6b34;
+    --green: #3f9142;
+    --green-bright: #59b45c;
+    --green-pale: #e4f3e0;
+    --cream: #fffdf7;
+    --wood: #a9744f;
+    --wood-dark: #8a5c3b;
+    --cash: #2f8f3a;
+    --red: #d1483f;
+    --gold: #e0a72e;
+    --ink: #2c3a2e;
+    --ink-soft: #5b6b5d;
+  }
+
+  *{ box-sizing: border-box; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  }
+
+  html, body{
+    margin: 0;
+    min-height: 100%;
+    background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 320px, var(--sky-bottom) 100%);
+    color: var(--ink);
+    font-family: 'Nunito', sans-serif;
+  }
+
+  a{ color: inherit; }
+
+  .wrap{
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 24px 20px 80px;
+  }
+
+  /* ---------- Header: Bloxburg-style menu banner ---------- */
+  .menu-banner{
+    background: linear-gradient(180deg, var(--green-bright), var(--green));
+    border: 3px solid var(--green-deep);
+    border-radius: 20px;
+    padding: 18px 24px;
+    box-shadow: 0 8px 0 rgba(0,0,0,0.12), 0 10px 22px rgba(0,0,0,0.16);
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .menu-title{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .menu-title .icon{ font-size: 30px; }
+
+  h1{
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 700;
+    font-size: clamp(22px, 3.4vw, 30px);
+    margin: 0;
+    color: var(--cream);
+    text-shadow: 0 2px 0 rgba(0,0,0,0.18);
+  }
+
+  .menu-sub{
+    font-family: 'Nunito', sans-serif;
+    font-weight: 600;
+    font-size: 12.5px;
+    color: var(--green-pale);
+    margin: 2px 0 0;
+  }
+
+  .stat-pills{
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .stat-pill{
+    background: var(--cream);
+    border-radius: 14px;
+    padding: 8px 14px;
+    text-align: center;
+    box-shadow: 0 3px 0 rgba(0,0,0,0.1);
+    min-width: 76px;
+  }
+
+  .stat-pill .num{
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--green-deep);
+    display: block;
+    line-height: 1.1;
+  }
+
+  .stat-pill .lbl{
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- Controls bar ---------- */
+  .controls{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .controls-label{
+    font-weight: 800;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-right: 2px;
+  }
+
+  .pill-btn{
+    background: var(--cream);
+    border: 2px solid var(--green);
+    color: var(--green-deep);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    border-radius: 999px;
+    padding: 7px 16px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, transform 0.1s;
+  }
+  .pill-btn:hover{ transform: translateY(-1px); }
+  .pill-btn:focus-visible{ outline: 3px solid var(--gold); outline-offset: 2px; }
+  .pill-btn[aria-pressed="true"]{
+    background: var(--green);
+    color: var(--cream);
+  }
+
+  select.sort-select{
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--green-deep);
+    background: var(--cream);
+    border: 2px solid var(--green);
+    border-radius: 999px;
+    padding: 7px 14px;
+    cursor: pointer;
+  }
+  select.sort-select:focus-visible{ outline: 3px solid var(--gold); outline-offset: 2px; }
+
+  .showing-note{
+    margin-left: auto;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- Grid of build cards ---------- */
+  .grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+
+  .card{
+    background: var(--cream);
+    border-radius: 18px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 6px 0 rgba(0,0,0,0.08), 0 10px 20px rgba(0,0,0,0.12);
+    border: 2px solid #ffffff;
+  }
+
+  .photo-frame{
+    position: relative;
+    aspect-ratio: 16 / 10;
+    background: repeating-linear-gradient(135deg, var(--green-pale), var(--green-pale) 14px, #d9ecd4 14px, #d9ecd4 28px);
+    overflow: hidden;
+  }
+
+  .photo-frame img{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .photo-pending{
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .photo-pending .tag{
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--green-deep);
+    background: rgba(255,255,255,0.85);
+    border-radius: 999px;
+    padding: 5px 12px;
+  }
+
+  .card-body{
+    padding: 14px 16px 16px;
+  }
+
+  .card-name{
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 700;
+    font-size: 19px;
+    margin: 0 0 3px;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .card-inspired{
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    font-style: italic;
+    margin: 0 0 8px;
+  }
+
+  .price-tag{
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    background: #eafbe9;
+    border: 2px solid var(--cash);
+    color: var(--cash);
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .price-tag.unknown{
+    background: #f1f1ec;
+    border-color: #c7c7bd;
+    color: var(--ink-soft);
+    font-family: 'Nunito', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    font-style: italic;
+  }
+
+  .card-meta{
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin-bottom: 10px;
+  }
+
+  .card-meta .k{
+    color: var(--ink-soft);
+    font-weight: 700;
+    margin-right: 5px;
+  }
+
+  .specs{
+    margin: 10px 0 12px;
+    padding: 10px 12px;
+    background: var(--green-pale);
+    border-radius: 12px;
+  }
+
+  .specs-title{
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--green-deep);
+    margin: 0 0 6px;
+  }
+
+  .specs-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .specs-grid .k{
+    color: var(--ink-soft);
+    font-weight: 700;
+    margin-right: 4px;
+  }
+
+  .builders{
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .builders .k{ color: var(--ink-soft); font-weight: 700; margin-right: 5px; }
+
+  /* ---------- Badges (status + award) ---------- */
+  .badge{
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 700;
+    font-size: 11.5px;
+    letter-spacing: 0.02em;
+    padding: 5px 12px;
+    border-radius: 999px;
+    z-index: 2;
+    color: var(--cream);
+  }
+  .badge.standing{ background: var(--green); }
+  .badge.demolished{ background: var(--red); }
+
+  .seal{
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--gold);
+    color: #4a3300;
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    z-index: 2;
+  }
+
+  footer{
+    margin-top: 34px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 640px){
+    .menu-banner{ flex-direction: column; align-items: flex-start; }
+    .showing-note{ margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="menu-banner">
+    <div class="menu-title">
+      <span class="icon">🏠</span>
+      <div>
+        <h1>My Builds</h1>
+        <p class="menu-sub">Willillxx's Bloxburg lot history</p>
+      </div>
+    </div>
+    <div class="stat-pills">
+      <div class="stat-pill"><span class="num" id="total-count">—</span><span class="lbl">Total</span></div>
+      <div class="stat-pill"><span class="num" id="standing-count">—</span><span class="lbl">Standing</span></div>
+      <div class="stat-pill"><span class="num" id="demolished-count">—</span><span class="lbl">Demolished</span></div>
+    </div>
+  </header>
+
+  <div class="controls">
+    <span class="controls-label">Show:</span>
+    <button class="pill-btn" data-filter="all" aria-pressed="true">All</button>
+    <button class="pill-btn" data-filter="standing" aria-pressed="false">Standing</button>
+    <button class="pill-btn" data-filter="demolished" aria-pressed="false">Demolished</button>
+
+    <span class="controls-label" style="margin-left:10px;">Sort:</span>
+    <select class="sort-select" id="sort-select">
+      <option value="date">Build date (newest)</option>
+      <option value="group">Group</option>
+    </select>
+
+    <span class="showing-note" id="showing-note"></span>
+  </div>
+
+  <main class="grid" id="grid"></main>
+
+  <footer>Photos pending — drop images into /images named per build slug and they'll appear automatically.</footer>
+
+</div>
+
+<script>
+  // ---- Build records ----------------------------------------------------
+  // To add a new build: copy an object below and fill it in.
+  // `image` should point at /images/<slug>.jpg (or .png). Until that file
+  // exists, the card shows a placeholder automatically.
+  // `built` should be an ISO date (YYYY-MM-DD) for sorting; if the exact
+  // day isn't known, use your best guess and set `builtDisplay` to override
+  // what's shown (e.g. "Late 2022"). Same idea for `demoed`/`demoedDisplay`.
+  const builds = [
+    {
+      name: "Bloxburg Community Elementary",
+      builders: ["Willillxx", "Ado", "Charlotte"],
+      built: "2026-07-15",
+      demoed: null,
+      inspiredBy: "Ana Mae Faubion Elementary, Cedar Park, TX (1976–2026)",
+      award: null,
+      plotValue: "$890K+",
+      image: "images/bloxburg-community-elementary.jpg",
+      specs: { type: "Education (K-5)", size: "Large", era: "1970s", group: "Bloxburg Unified School District" }
+    },
+    {
+      name: "Garden Ridge Elementary",
+      builders: ["Lannii", "Willillxx"],
+      built: "2026-07-15",
+      demoed: null,
+      inspiredBy: null,
+      award: null,
+      plotValue: "Unknown",
+      image: "images/garden-ridge-elementary.jpg",
+      specs: { type: "Education (K-5)", size: "Medium", era: "2020s", group: "Bloxburg Unified School District" }
+    },
+    {
+      name: "Bloxburg Early Childhood Center",
+      builders: ["Aris0Ari"],
+      built: "2026-07-15",
+      demoed: null,
+      inspiredBy: null,
+      award: null,
+      plotValue: "Unknown",
+      image: "images/bloxburg-early-childhood-center.jpg",
+      specs: { type: "Education (Pre-School/PreK)", size: "Small", era: "1970s", group: "Bloxburg Unified School District" }
+    },
+    {
+      name: "Crumbs Cafe #3",
+      builders: ["Willillxx"],
+      built: "2026-07-12",
+      demoed: null,
+      inspiredBy: null,
+      award: null,
+      plotValue: "$117K+",
+      image: "images/crumbs-cafe-3.jpg",
+      specs: { type: "Restaurant", size: "Very Small", era: "2020s", group: "Crumbs Cafe Corp." }
+    },
+    {
+      name: "Stone Creek Estate",
+      builders: ["Willillxx", "Lannii"],
+      built: "2026-07-05",
+      demoed: null,
+      inspiredBy: "20424 Ridgeview Ln, Marango, IL",
+      award: null,
+      plotValue: "$1.1M+",
+      image: "images/stone-creek-estate.jpg",
+      specs: { type: "Residential", size: "Large", era: "1990s", group: "N/A" }
+    },
+    {
+      name: "William's House",
+      builders: ["Willillxx"],
+      built: "2026-06-30",
+      demoed: "2026-07-04",
+      inspiredBy: null,
+      award: null,
+      image: "images/williams-house.jpg",
+      specs: null
+    },
+    {
+      name: "Bluebonnet Ranch",
+      builders: ["Willillxx"],
+      built: "2026-06-03",
+      demoed: "2026-06-30",
+      inspiredBy: null,
+      award: null,
+      image: "images/bluebonnet-ranch.jpg",
+      specs: null
+    },
+    {
+      name: "Canyon Ridge MS",
+      builders: ["Willillxx"],
+      built: "2026-05-28",
+      demoed: "2026-06-16",
+      inspiredBy: null,
+      award: "BEST OF 2026",
+      image: "images/canyon-ridge-ms.jpg",
+      specs: null
+    },
+    {
+      name: "Bloxburg MS (v2)",
+      builders: ["Willillxx", "Ado", "Aris0ari"],
+      built: "2026-05-26",
+      demoed: "2026-05-30",
+      inspiredBy: null,
+      award: null,
+      image: "images/bloxburg-ms-v2.jpg",
+      specs: null
+    },
+    {
+      name: "Bloxburg MS (v1)",
+      builders: ["Willillxx", "Ado", "Aris0ari"],
+      built: "2026-05-06",
+      demoed: "2026-05-23",
+      inspiredBy: null,
+      award: null,
+      plotValue: "$1.2M+",
+      image: "images/bloxburg-ms-v1.jpg",
+      specs: null
+    },
+    {
+      name: "First House",
+      builders: ["Willillxx"],
+      built: "2022-11-15",
+      builtDisplay: "Late 2022",
+      demoed: "unknown",
+      demoedDisplay: "Unknown",
+      inspiredBy: null,
+      award: null,
+      image: "images/first-house.jpg",
+      specs: { type: "Residential", size: "Medium", era: "2020s", group: "N/A" }
+    }
+  ];
+
+  // ---- Helpers ------------------------------------------------------------
+  function formatDate(iso){
+    const [y, m, d] = iso.split("-").map(Number);
+    const date = new Date(y, m - 1, d);
+    return date.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+  }
+
+  function builtLabel(b){
+    return b.builtDisplay || formatDate(b.built);
+  }
+
+  function demoedLabel(b){
+    if (!b.demoed) return null;
+    if (b.demoedDisplay) return b.demoedDisplay;
+    return formatDate(b.demoed);
+  }
+
+  function groupOf(b){
+    return (b.specs && b.specs.group) ? b.specs.group : "Ungrouped";
+  }
+
+  // ---- State ---------------------------------------------------------------
+  let currentFilter = "all";
+  let currentSort = "date";
+
+  const grid = document.getElementById("grid");
+  const showingNote = document.getElementById("showing-note");
+
+  function getOrderedList(){
+    let list = builds.filter(b => {
+      const isStanding = !b.demoed;
+      if (currentFilter === "standing") return isStanding;
+      if (currentFilter === "demolished") return !isStanding;
+      return true;
+    });
+
+    if (currentSort === "group"){
+      list = [...list].sort((a, b) => {
+        const ga = groupOf(a), gb = groupOf(b);
+        if (ga === gb) return new Date(b.built) - new Date(a.built);
+        return ga.localeCompare(gb);
+      });
+    } else {
+      list = [...list].sort((a, b) => new Date(b.built) - new Date(a.built));
+    }
+    return list;
+  }
+
+  function renderCard(b){
+    const isStanding = !b.demoed;
+    const card = document.createElement("article");
+    card.className = "card";
+
+    const badgeHtml = isStanding
+      ? `<div class="badge standing">Standing</div>`
+      : `<div class="badge demolished">Demolished</div>`;
+
+    const sealHtml = b.award ? `<div class="seal">★ ${b.award}</div>` : "";
+
+    const buildersLine = b.builders.length > 1 ? b.builders.join(", ") : b.builders[0];
+
+    const inspiredHtml = b.inspiredBy ? `<p class="card-inspired">Inspired by ${b.inspiredBy}</p>` : "";
+
+    let priceHtml = "";
+    if (b.plotValue){
+      priceHtml = b.plotValue.toLowerCase() === "unknown"
+        ? `<div class="price-tag unknown">Plot value unknown</div>`
+        : `<div class="price-tag">${b.plotValue}</div>`;
+    }
+
+    const dLabel = demoedLabel(b);
+    const demoedHtml = dLabel
+      ? `<div><span class="k">Demoed</span>${dLabel}</div>`
+      : `<div><span class="k">Status</span>Currently on the lot</div>`;
+
+    const specsHtml = b.specs ? `
+        <div class="specs">
+          <p class="specs-title">Specifications</p>
+          <div class="specs-grid">
+            <div><span class="k">Type</span>${b.specs.type}</div>
+            <div><span class="k">Size</span>${b.specs.size}</div>
+            <div><span class="k">Era</span>${b.specs.era}</div>
+            <div><span class="k">Group</span>${b.specs.group}</div>
+          </div>
+        </div>` : "";
+
+    card.innerHTML = `
+      <div class="photo-frame">
+        ${badgeHtml}
+        ${sealHtml}
+        <img src="${b.image}" alt="${b.name}" loading="lazy" onerror="this.style.display='none'">
+        <div class="photo-pending"><span class="tag">Photo pending</span></div>
+      </div>
+      <div class="card-body">
+        <h2 class="card-name">${b.name}</h2>
+        ${inspiredHtml}
+        ${priceHtml}
+        <div class="card-meta">
+          <div><span class="k">Built</span>${builtLabel(b)}</div>
+          ${demoedHtml}
+        </div>
+        ${specsHtml}
+        <div class="builders"><span class="k">Crew</span>${buildersLine}</div>
+      </div>
+    `;
+    return card;
+  }
+
+  function renderAll(){
+    grid.innerHTML = "";
+    const list = getOrderedList();
+    list.forEach(b => grid.appendChild(renderCard(b)));
+    showingNote.textContent = `Showing ${list.length} of ${builds.length}`;
+  }
+
+  // ---- Header stats (fixed, don't change with filter) ---------------------
+  document.getElementById("total-count").textContent = builds.length;
+  document.getElementById("standing-count").textContent = builds.filter(b => !b.demoed).length;
+  document.getElementById("demolished-count").textContent = builds.filter(b => b.demoed).length;
+
+  // ---- Controls -------------------------------------------------------------
+  const filterBtns = document.querySelectorAll(".pill-btn[data-filter]");
+  filterBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      filterBtns.forEach(b => b.setAttribute("aria-pressed", "false"));
+      btn.setAttribute("aria-pressed", "true");
+      currentFilter = btn.dataset.filter;
+      renderAll();
+    });
+  });
+
+  document.getElementById("sort-select").addEventListener("change", (e) => {
+    currentSort = e.target.value;
+    renderAll();
+  });
+
+  renderAll();
+</script>
+
+</body>
+</html>
